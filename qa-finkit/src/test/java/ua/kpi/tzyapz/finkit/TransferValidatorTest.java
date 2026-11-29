@@ -165,6 +165,7 @@ class TransferValidatorTest {
             "100000.00, 0.01,     true",
             "60000.00,  40000.01, true"
     })
+    // BL-40 Issue #7
     @DisplayName("BL-40: добовий ліміт переказів становить 100 000 грн згідно з SRS 1.1")
     void dailyLimitIs100000PerSrs11(String spentStr, String amountStr, boolean expectLimitExceeded) {
         BigDecimal todaySpent = new BigDecimal(spentStr);
