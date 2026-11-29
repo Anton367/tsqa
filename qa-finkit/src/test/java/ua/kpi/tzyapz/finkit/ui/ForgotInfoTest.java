@@ -7,12 +7,13 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -24,10 +25,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ForgotInfoTest {
 
     private WebDriver driver;
+    private WebDriverWait wait;
 
     @BeforeEach
     void openBrowser() {
-        driver = new FirefoxDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new", "--window-size=1280,900");
+        driver = new ChromeDriver(options);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     @AfterEach
@@ -43,10 +48,9 @@ class ForgotInfoTest {
 
     @Test
     @DisplayName("TC-SRS-003: сторінка Forgot Info? має зазначені сім полів")
-    void httpsAndPasswordMasking() {
+    void forgotInfoHasCorrectFields() {
         driver.get("https://parabank.parasoft.com/parabank/lookup.htm");
-
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h1[text()='Customer Lookup']")));
         assertTrue(isElementPresent(By.id("firstName")));
         assertTrue(isElementPresent(By.id("lastName")));
         assertTrue(isElementPresent(By.id("address.street")));

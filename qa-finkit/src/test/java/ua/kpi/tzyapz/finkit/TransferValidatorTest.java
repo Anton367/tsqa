@@ -41,7 +41,7 @@ class TransferValidatorTest {
 
     // Автор тесту: Антон
     @Test
-    @DisplayName("BL-50: При некоректному fromIban INVALID_FROM_IBAN")
+    @DisplayName("BL-40: При некоректному fromIban INVALID_FROM_IBAN")
     void validate_InvalidFromIban_ReturnsInvalidFromIban() {
         List<TransferError> errors = validator.validate(
                 "INVALID_IBAN",
@@ -60,7 +60,7 @@ class TransferValidatorTest {
     // Автор тесту: Антон
     // BL-50 Issue #3
     @Test
-    @DisplayName("BL-50: При некоректному toIban INVALID_TO_IBAN")
+    @DisplayName("BL-40: При некоректному toIban INVALID_TO_IBAN")
     void validate_InvalidToIban_ReturnsInvalidToIban() {
         List<TransferError> errors = validator.validate(
                 ANTON_VALID_TO_IBAN,
@@ -76,8 +76,12 @@ class TransferValidatorTest {
         );
     }
 
+<<<<<<< HEAD
     // Автор тесту: Антон
     @ParameterizedTest(name = "BL-60: isValidIban видає true при коректному IBAN: {0}")
+=======
+    @ParameterizedTest(name = "BL-50/BL-60: isValidIban видає true при коректному IBAN: {0}")
+>>>>>>> 77d82dd (Sprint 4: added missing artifacts and corrected the tests)
     @CsvSource({
             "UA471111111234567891234567891",
             "UA201111111234567891234567892",
@@ -88,7 +92,7 @@ class TransferValidatorTest {
 
     // Автор тесту: Антон
     @Test
-    @DisplayName("BL-60: isValidIban видає false при зовсім неправильному IBAN")
+    @DisplayName("BL-50: isValidIban видає false при зовсім неправильному IBAN")
     void isValidIban_GibberishIban_ReturnsFalse() {
         assertFalse(TransferValidator.isValidIban("INVALID_IBAN"));
     }

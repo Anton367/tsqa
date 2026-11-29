@@ -7,14 +7,15 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Зразок UI-тесту Selenium WebDriver. Має тег "ui" і за замовчуванням не запускається.
@@ -29,7 +30,9 @@ class NavigationTest {
 
     @BeforeEach
     void openBrowser() {
-        driver = new FirefoxDriver();
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new", "--window-size=1280,900");
+        driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
@@ -52,13 +55,17 @@ class NavigationTest {
         driver.findElement(By.name("username")).sendKeys("john");
         driver.findElement(By.name("password")).click();
         driver.findElement(By.name("password")).sendKeys("demo");
-        driver.findElement(By.cssSelector(".button:nth-child(1)")).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#showOverview > .title")));
+        driver.findElement(By.cssSelector("input.button[value='Log In']")).click();
+        WebElement title = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#showOverview > .title")));
+        assertEquals("Accounts Overview", title.getText());
         driver.findElement(By.linkText("Transfer Funds")).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#showForm > .title")));
+        title = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#showForm > .title")));
+        assertEquals("Transfer Funds", title.getText());
         driver.findElement(By.linkText("Request Loan")).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#requestLoanForm > .title")));
+        title = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#requestLoanForm > .title")));
+        assertEquals("Apply for a Loan", title.getText());
         driver.findElement(By.linkText("Update Contact Info")).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#updateProfileForm > .title")));
+        title = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#updateProfileForm > .title")));
+        assertEquals("Update Profile", title.getText());
     }
 }
