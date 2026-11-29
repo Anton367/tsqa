@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 class LoanCalculatorTest {
     private final LoanCalculator calculator = new LoanCalculator();
-
+    // BL-10 Issue #8
     @ParameterizedTest
     @CsvSource({
             "100000, 12, 12, 8884.88",
