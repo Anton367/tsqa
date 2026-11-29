@@ -58,6 +58,7 @@ class TransferValidatorTest {
     }
 
     // Автор тесту: Антон
+    // BL-50 Issue #3
     @Test
     @DisplayName("BL-50: При некоректному toIban INVALID_TO_IBAN")
     void validate_InvalidToIban_ReturnsInvalidToIban() {
