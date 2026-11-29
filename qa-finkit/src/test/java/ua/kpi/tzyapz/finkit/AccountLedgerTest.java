@@ -41,7 +41,8 @@ class AccountLedgerTest {
                 () -> assertThrows(IllegalArgumentException.class, () -> ledger.withdraw(amount))
         );
     }
-
+    
+    // BL-70 Issue #5
     @Test
     @DisplayName("BL-70: зняття всієї суми балансу залишає 0.00 без овердрафту")
     void withdrawFullBalanceLeavesZero() {
