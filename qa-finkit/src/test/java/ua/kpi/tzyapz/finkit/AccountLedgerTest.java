@@ -65,19 +65,17 @@ class AccountLedgerTest {
     }
 
     @Test
-    @DisplayName("BL-80: історія зберігає порядок виконання операцій і баланс після кожної")
-    void historyPreservesExecutionOrderAndBalances() {
-        ledger.deposit(new BigDecimal("500.00"));
-        ledger.withdraw(new BigDecimal("120.50"));
+    @DisplayName("BL-80: баланс не змінюється після відхиленої операції")
+    void balanceUnchangedAfterRejectedOperation() {
+        ledger.deposit(new BigDecimal("250.00"));
 
-        List<LedgerEntry> history = ledger.history();
+        BigDecimal balanceBefore = ledger.balance();
 
-        assertAll("Перевірка послідовності записів історії",
-                () -> assertEquals(2, history.size()),
-                () -> assertEquals(LedgerEntry.Type.DEPOSIT, history.get(0).type()),
-                () -> assertEquals(new BigDecimal("500.00"), history.get(0).balanceAfter()),
-                () -> assertEquals(LedgerEntry.Type.WITHDRAWAL, history.get(1).type()),
-                () -> assertEquals(new BigDecimal("379.50"), history.get(1).balanceAfter())
+        assertThrows(
+            IllegalStateException.class,
+            () -> ledger.withdraw(new BigDecimal("250.01"))
         );
+
+        assertEquals(balanceBefore, ledger.balance());
     }
 }
