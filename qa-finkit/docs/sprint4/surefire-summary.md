@@ -8,7 +8,7 @@
 
 * **Середовище виконання:** Eclipse Temurin JDK `17.0.21.1` (`JAVA_HOME` налаштовано на JDK 17; у всіх XML-звітах Surefire зафіксовано `java.version="17.0.21.1"`)
 
-* **Архів зі звітами:** `surefire-reports-final-jdk17.zip`
+* **Архів зі звітами:** `surefire-reports.zip`
 
 * **Всього виконано:** 44 тести у 9 тестових класах (37 пройдено, 6 failures, 1 error, 0 skipped)
 
