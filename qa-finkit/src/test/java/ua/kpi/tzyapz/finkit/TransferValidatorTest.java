@@ -94,6 +94,7 @@ class TransferValidatorTest {
     }
 
     // Автор тесту: Антон
+    // BL-60 Issue #4
     @Test
     @DisplayName("BL-60: isValidIban видає false при IBAN, що не проходить по MOD-97")
     void isValidIban_WrongMod97_ReturnsFalse() {
