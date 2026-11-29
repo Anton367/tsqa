@@ -170,7 +170,7 @@ mvn test -Dtest=SecurityUiTest -DexcludedGroups=none
 
 | Вимога | Issue | Тест, що фіксує проблему |
 |---|---|---|
-| BL-10 | `#10` | `monthlyPaymentUsesFullRatePrecision` |
+| BL-10 | `#8` | `monthlyPaymentUsesFullRatePrecision` |
 | BL-30 | `#2` | `loanTermBoundariesAreAccepted` |
 | BL-40 | `#7` | `dailyLimitIs100000PerSrs11` (2 набори даних) |
 | BL-50 | `#3` | `validate_InvalidToIban_ReturnsInvalidToIban` |
