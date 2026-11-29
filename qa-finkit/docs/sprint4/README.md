@@ -111,7 +111,7 @@ mvn clean test -DexcludedGroups=none
 
 | BL-ID | GitHub Issue | Тест, що відтворює відхилення | Severity |
 |---|---|---|---|
-| **BL-10** | #10 | `LoanCalculatorTest.monthlyPaymentUsesFullRatePrecision` | Major |
+| **BL-10** | #8 | `LoanCalculatorTest.monthlyPaymentUsesFullRatePrecision` | Major |
 | **BL-30** | #2 | `LoanCalculatorTest.loanTermBoundariesAreAccepted` | Major |
 | **BL-40** | #7 | `TransferValidatorTest.dailyLimitIs100000PerSrs11` | Major; ліміт у SRS має `[ПІДТВ.]` |
 | **BL-50** | #3 | `TransferValidatorTest.validate_InvalidToIban_ReturnsInvalidToIban` | Major |
