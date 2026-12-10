@@ -1,0 +1,9 @@
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/AccountLedgerTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/LoanCalculatorTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/TransferValidatorTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/ui/AccountsTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/ui/ForgotInfoTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/ui/LoginTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/ui/NavigationTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/ui/OpenAccountFormTest.java
+/home/hikoni/homework/tsqa/v2/src/test/java/ua/kpi/tzyapz/finkit/ui/SecurityUiTest.java

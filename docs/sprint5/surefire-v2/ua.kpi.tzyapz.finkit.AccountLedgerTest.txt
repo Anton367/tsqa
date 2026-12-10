@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.finkit.AccountLedgerTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.180 s <<< FAILURE! -- in ua.kpi.tzyapz.finkit.AccountLedgerTest
+ua.kpi.tzyapz.finkit.AccountLedgerTest.withdrawFullBalanceLeavesZero -- Time elapsed: 0.043 s <<< ERROR!
+java.lang.IllegalStateException: Овердрафт заборонено: недостатньо коштів
+	at ua.kpi.tzyapz.finkit.AccountLedger.withdraw(AccountLedger.java:40)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.withdrawFullBalanceLeavesZero(AccountLedgerTest.java:51)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

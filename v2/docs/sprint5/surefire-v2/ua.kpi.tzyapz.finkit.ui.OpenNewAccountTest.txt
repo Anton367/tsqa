@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.finkit.ui.OpenNewAccountTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.301 s -- in ua.kpi.tzyapz.finkit.ui.OpenNewAccountTest
