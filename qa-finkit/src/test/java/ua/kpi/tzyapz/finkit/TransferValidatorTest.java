@@ -76,12 +76,8 @@ class TransferValidatorTest {
         );
     }
 
-<<<<<<< HEAD
-    // Автор тесту: Антон
-    @ParameterizedTest(name = "BL-60: isValidIban видає true при коректному IBAN: {0}")
-=======
     @ParameterizedTest(name = "BL-50/BL-60: isValidIban видає true при коректному IBAN: {0}")
->>>>>>> 77d82dd (Sprint 4: added missing artifacts and corrected the tests)
+
     @CsvSource({
             "UA471111111234567891234567891",
             "UA201111111234567891234567892",
