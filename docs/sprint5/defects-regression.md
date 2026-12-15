@@ -1,6 +1,6 @@
 # Регресійні та нові дефекти — Спринт 5 (ФінКит v2.0.0)
 
-Статус: **на рецензії.** Джерела: `docs/sprint5/regression-log.xlsx`, описи ручних кейсів TC-SRS-023…044 від Даші (2026-12-09), звіти Surefire v1/v2, SRS 1.1. Формат карток — як у `docs/sprint3/bug-reports.docx`. Номери GitHub Issues: BUG-010…018 — #11…#19 (створив Антон). Скриншоти підготовлено Дашею, залито в `docs/sprint5/evidence/` (файли `BUG-014-1/2`, `BUG-015-1`, `BUG-016-1`, `BUG-017-1/2`, `BUG-018-1`). Остаточні Severity / Priority затверджує КТ.
+Статус: **на рецензії (оновлено 15.12.2026).** Джерела: `docs/sprint5/regression-log.xlsx`, описи ручних кейсів TC-SRS-023…044 від Даші (2026-12-09), повторна перевірка дефектів демо-застосунку на v2 (2026-12-14), звіти Surefire v1/v2, SRS 1.1. Формат карток — як у `docs/sprint3/bug-reports.docx`. Номери GitHub Issues: BUG-010…018 — #11…#19 (створив Антон). Скриншоти підготовлено Дашею, залито в `docs/sprint5/evidence/` (файли `BUG-014-1/2`, `BUG-015-1`, `BUG-016-1`, `BUG-017-1/2`, `BUG-018-1`). Остаточні Severity / Priority затверджує КТ.
 
 ## Підсумок
 
@@ -12,7 +12,7 @@
 | BUG-012 | Денний ліміт переказів ігнорується (TC-SRS-007, TC-SRS-036) | Новий | F-70 | Major / P2 | New; Issue #13 |
 | BUG-013 | Account Info не має сортування (TC-SRS-022) | Новий | GUI-60 | Minor / P3 | New; Issue #14 |
 | BUG-014 | Час відкриття Accounts Overview перевищує пороги P-10 у профілях Fast 4G і 3G (TC-SRS-026) | Новий | P-10 | Minor / P3 | New (підтверджено); Issue #15 |
-| BUG-015 | Розмір шрифту полів входу менший за 14 px (TC-SRS-029) | Не виправлено з v1 | U-10 | Minor / P3 | Reopened; Issue #16 |
+| BUG-015 | Розмір шрифту полів входу менший за 14 px (TC-SRS-029) | Не виправлено з v1 | U-10 | Minor / P3 | Open; Issue #16 |
 | BUG-016 | Форма Register містить 11 полів замість 7 (TC-SRS-033) | Новий | GUI-20 | Minor / P3 | New; Issue #17 |
 | BUG-017 | Request Loan не перевіряє діапазон суми (TC-SRS-037, TC-SRS-040) | Новий | F-110 | Major / P2 | New; Issue #18 |
 | BUG-018 | Відновлення логіна розкриває пароль і виконує вхід (TC-SRS-032) | Новий | F-30 | Critical / P1 | New; Issue #19 |
@@ -29,11 +29,11 @@
 | Результат v1 | **Passed** (звіт Спринту 4, 2026-11-29) |
 | Результат v2 | **Failed** (`expected: <false> but was: <true>`); JDK 27 — 2026-12-07, повторно JDK 17.0.21.1 — 2026-12-09 |
 | Тип | Регресія: Passed → Failed |
-| Версія | v2.0.0, `code/modules/finkit/v2` |
+| Версія | v2.0.0, `v2` |
 | Виявив | Антон М'якенький (прогін автонабору) |
 | Severity / Priority | Major / P2 |
 
-**Кроки:** (1) відкрити `code/modules/finkit/v2`; (2) виконати `mvn -q -B test -Dtest=TransferValidatorTest` на JDK 17; (3) переглянути результат `balanceBoundaryValidation[2]`; (4) або викликати `validator.validate(fromIban, toIban, new BigDecimal("5000.00"), new BigDecimal("5000.00"), BigDecimal.ZERO)`.
+**Кроки:** (1) відкрити `v2`; (2) виконати `mvn -q -B test -Dtest=TransferValidatorTest` на JDK 17; (3) переглянути результат `balanceBoundaryValidation[2]`; (4) або викликати `validator.validate(fromIban, toIban, new BigDecimal("5000.00"), new BigDecimal("5000.00"), BigDecimal.ZERO)`.
 
 **Очікуваний результат:** список помилок не містить `INSUFFICIENT_FUNDS`. **Фактичний:** містить.
 
@@ -115,23 +115,25 @@
 
 ## 4. Статуси раніше відкритих дефектів і Issues модуля
 
-Статуси — за колонкою «Статус після верифікації» журналу регресії; затверджує КТ після повторного виконання кроків відтворення.
+Статуси — за журналом регресії та коментарям в Issues. Дефекти демо-застосунку BUG-001, 002, 005…009 повторно перевірено на v2 **14.12.2026** («Підтверджено у v2. Дата: 14.12.2026»). Для кожного створено Issue у Спринті 5. Для Issues модуля #2, #3, #8 — «Виправлення у v2 підтверджено, дата: 14.12.2026»; #4, #5, #7 — «Не виправлено у v2. Дата: 14.12.2026».
 
-| Дефект / Issue | Кейс або тест | v1 → v2 | Статус |
-|---|---|---|---|
-| BUG-001 | TC-SRS-019 | Failed → Failed | Reopened |
-| BUG-002 | TC-SRS-020 | Failed → Failed | Reopened |
-| BUG-003 | TC-SRS-025, 027 | Failed → Blocked | без змін (кейси заблоковано; потрібне перевиконання) |
-| BUG-005 | TC-SRS-005 | Failed → Failed | Reopened |
-| BUG-006 | TC-SRS-009 | Failed → Failed | Reopened |
-| BUG-007 | TC-SRS-014 | Failed → Failed | Reopened |
-| BUG-008 | TC-SRS-016 | Failed → Failed | Reopened |
-| BUG-009 | TC-SRS-021, TC-SRS-024 | Failed → Failed | Reopened |
-| Issue #2 | `LoanCalculatorTest.loanTermBoundariesAreAccepted` | Failed → Passed | Closed |
-| Issue #3 | `TransferValidatorTest.validate_InvalidToIban_ReturnsInvalidToIban` | Failed → Passed | Verified |
-| Issue #4 | `TransferValidatorTest.isValidIban_WrongMod97_ReturnsFalse` | Failed → Failed | Reopened |
-| Issue #5 | `AccountLedgerTest.withdrawFullBalanceLeavesZero` | Error → Error | Reopened |
-| Issue #7 | `TransferValidatorTest.dailyLimitIs100000PerSrs11` | Failed → Failed | Reopened |
-| Issue #8 | `LoanCalculatorTest.monthlyPaymentUsesFullRatePrecision` | Failed → Passed | Closed |
+| Дефект / Issue | Кейс або тест | v1 → v2 | Severity / Priority | Статус |
+|---|---|---|---|---|
+| BUG-001 (#34) | TC-SRS-019 | Failed → Failed | Critical / P1 | Open |
+| BUG-002 (#35) | TC-SRS-020 | Failed → Failed | Major / P2 | Open |
+| BUG-003 (#36) | TC-SRS-025, 027 | Failed → Blocked | Major / P2 | Blocked (повторної перевірки на v2 немає) |
+| BUG-005 (#37) | TC-SRS-005 | Failed → Failed | Minor / P3 | Open |
+| BUG-006 (#38) | TC-SRS-009 | Failed → Failed | Minor / P3 | Open |
+| BUG-007 (#39) | TC-SRS-014 | Failed → Failed | Minor / P3 | Open |
+| BUG-008 (#40) | TC-SRS-016 | Failed → Failed | Major / P2 | Open |
+| BUG-009 (#41) | TC-SRS-021, TC-SRS-024 | Failed → Failed | Major / P2 | Open |
+| Issue #2 | `LoanCalculatorTest.loanTermBoundariesAreAccepted` | Failed → Passed | Major / P2 | Closed |
+| Issue #3 | `TransferValidatorTest.validate_InvalidToIban_ReturnsInvalidToIban` | Failed → Passed | Major / P1 | Verified |
+| Issue #4 | `TransferValidatorTest.isValidIban_WrongMod97_ReturnsFalse` | Failed → Failed | Major / P1 | Reopened |
+| Issue #5 | `AccountLedgerTest.withdrawFullBalanceLeavesZero` | Error → Error | Major / P1 | Reopened |
+| Issue #7 | `TransferValidatorTest.dailyLimitIs100000PerSrs11` | Failed → Failed | Major / P1 | Reopened |
+| Issue #8 | `LoanCalculatorTest.monthlyPaymentUsesFullRatePrecision` | Failed → Passed | Major / P2 | Closed |
 
-Примітки: (1) у журналі BUG-009 пов'язано з TC-SRS-021, а в `bug-reports.docx` — з TC-SRS-019 і TC-SRS-022; прив'язку слід звірити. (2) BUG-004 не використовувався.
+Підсумок за статусами (24 унікальні дефекти): New 8, Open 9, Reopened 3 (#4, #5, #7), Closed 2 (#2, #8), Verified 1 (#3), Blocked 1 (BUG-003). Priority: P1 — 6, P2 — 11, P3 — 7.
+
+Примітки: (1) у журналі BUG-009 пов'язано з TC-SRS-021 і 024, а в `bug-reports.docx` Спринту 3 — з іншими кейсами; прив'язку слід звірити. (2) BUG-004 не використовувався. (3) Issue #3 закрито в GitHub, у документах статус Verified. (4) Дата на сторінках BUG-017 (12-8-2026) відрізняється від дати прогону 07.12.2026 — зафіксовано як ризик у звіті.
